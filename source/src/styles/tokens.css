@@ -1,0 +1,140 @@
+/* ==========================================================================
+   BinKit Design Tokens — Precision Warehouse Slate
+   Follows superteam tob-ui-redesign & tob-ui-deslop standards:
+   - Tinted cool-neutral surfaces (never pure #000 or pure #FFF canvas)
+   - Single depth system: 1px low-opacity borders (shadows only on drawers/overlays)
+   - One restrained industrial teal accent (<5% screen area)
+   - Semantic colors strictly for status, refunds, exceptions, and validation
+   - Tabular numerals for every count/qty; monospace strictly for SKUs/Bins/IDs
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bk-bg-canvas: #f6f7f9;
+  --bk-bg-surface: #ffffff;
+  --bk-bg-elevated: #ffffff;
+  --bk-bg-inset: #eef1f5;
+  --bk-bg-hover: rgba(15, 23, 42, 0.035);
+  --bk-bg-selected: rgba(15, 109, 102, 0.065);
+  --bk-bg-scrim: rgba(15, 23, 42, 0.42);
+
+  /* Text hierarchy (4 calibrated levels, >= 4.5:1 on primary/secondary) */
+  --bk-text-primary: #0f172a;
+  --bk-text-secondary: #475569;
+  --bk-text-muted: #64748b;
+  --bk-text-disabled: #94a3b8;
+  --bk-text-inverse: #ffffff;
+
+  /* Low-opacity borders (single depth system) */
+  --bk-border-default: rgba(15, 23, 42, 0.11);
+  --bk-border-subtle: rgba(15, 23, 42, 0.065);
+  --bk-border-strong: rgba(15, 23, 42, 0.2);
+
+  /* Single restrained accent (Industrial Warehouse Teal) */
+  --bk-accent: #0f6d66;
+  --bk-accent-hover: #0b5650;
+  --bk-accent-pressed: #08433e;
+  --bk-accent-subtle: rgba(15, 109, 102, 0.09);
+  --bk-accent-text: #0b5650;
+  --bk-focus-ring: #0f6d66;
+
+  /* Semantic colors (status & data only) */
+  --bk-success: #15803d;
+  --bk-success-bg: rgba(21, 128, 61, 0.09);
+  --bk-warning: #b45309;
+  --bk-warning-bg: rgba(180, 83, 9, 0.1);
+  --bk-danger: #b91c1c;
+  --bk-danger-bg: rgba(185, 28, 28, 0.09);
+  --bk-info: #1d4ed8;
+  --bk-info-bg: rgba(29, 78, 216, 0.08);
+
+  /* Overlay shadow only (never on regular cards) */
+  --bk-shadow-overlay: 0 12px 32px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.08);
+
+  /* Typography */
+  --bk-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --bk-font-mono: 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing (4px grid) */
+  --bk-sp-1: 4px;
+  --bk-sp-2: 8px;
+  --bk-sp-3: 12px;
+  --bk-sp-4: 16px;
+  --bk-sp-6: 24px;
+  --bk-sp-8: 32px;
+
+  /* Radii (3 calibrated tiers) */
+  --bk-radius-control: 4px;
+  --bk-radius-panel: 6px;
+  --bk-radius-overlay: 8px;
+
+  /* Density */
+  --bk-control-h: 32px;
+  --bk-row-h: 42px;
+
+  /* Motion */
+  --bk-dur-fast: 150ms;
+  --bk-dur-med: 220ms;
+  --bk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Semantic z-index layers */
+  --bk-z-sticky: 10;
+  --bk-z-topbar: 20;
+  --bk-z-scrim: 40;
+  --bk-z-drawer: 50;
+  --bk-z-print: 60;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bk-bg-canvas: #14171d;
+  --bk-bg-surface: #1b1f27;
+  --bk-bg-elevated: #222732;
+  --bk-bg-inset: #101318;
+  --bk-bg-hover: rgba(255, 255, 255, 0.045);
+  --bk-bg-selected: rgba(45, 212, 191, 0.1);
+  --bk-bg-scrim: rgba(6, 8, 12, 0.62);
+
+  --bk-text-primary: #eef2f6;
+  --bk-text-secondary: #a5b1c2;
+  --bk-text-muted: #919fb4;
+  --bk-text-disabled: #5c697d;
+  --bk-text-inverse: #0c1215;
+
+  --bk-border-default: rgba(255, 255, 255, 0.1);
+  --bk-border-subtle: rgba(255, 255, 255, 0.06);
+  --bk-border-strong: rgba(255, 255, 255, 0.18);
+
+  --bk-accent: #2dd4bf;
+  --bk-accent-hover: #5eead4;
+  --bk-accent-pressed: #14b8a6;
+  --bk-accent-subtle: rgba(45, 212, 191, 0.12);
+  --bk-accent-text: #5eead4;
+  --bk-focus-ring: #2dd4bf;
+
+  /* Desaturated semantic hues for comfortable dark viewing */
+  --bk-success: #4ade80;
+  --bk-success-bg: rgba(74, 222, 128, 0.13);
+  --bk-warning: #fbbf24;
+  --bk-warning-bg: rgba(251, 191, 36, 0.14);
+  --bk-danger: #f87171;
+  --bk-danger-bg: rgba(248, 113, 113, 0.14);
+  --bk-info: #60a5fa;
+  --bk-info-bg: rgba(96, 165, 250, 0.14);
+
+  /* Dark mode ring instead of heavy drop shadow */
+  --bk-shadow-overlay: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
